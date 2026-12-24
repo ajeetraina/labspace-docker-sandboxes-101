@@ -40,9 +40,10 @@ Only one Labspace can run at a time (they share ports 3030 and 8085).
 4. Connect two sandboxes
 5. Control what your sandbox can reach
 6. See the network proxy at work
-7. Define and share your environment
-8. Connect with SSH
-9. Clean up and next steps
+7. Network proxy: how it goes out
+8. Define and share your environment
+9. Connect with SSH
+10. Clean up and next steps
 
 ## Tested
 

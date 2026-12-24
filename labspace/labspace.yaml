@@ -26,9 +26,11 @@ sections:
     contentPath: 05-network-policy.md
   - title: See the network proxy at work
     contentPath: 06-network-proxy.md
+  - title: "Network proxy: how it goes out"
+    contentPath: 07-upstream-proxy.md
   - title: Define and share your environment
-    contentPath: 07-share-environment.md
+    contentPath: 08-share-environment.md
   - title: Connect with SSH
-    contentPath: 08-connect-with-ssh.md
+    contentPath: 09-connect-with-ssh.md
   - title: Clean up and next steps
-    contentPath: 09-next-steps.md
+    contentPath: 10-next-steps.md

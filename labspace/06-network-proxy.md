@@ -89,4 +89,4 @@ sbx policy rm network --force --sandbox claude-project --resource httpbin.org
 ----
 
 The policy decides **what** can go out. The proxy applies it and keeps your keys on
-your side. Next: capture your setup in a file anyone can run. →
+your side. Next: where allowed traffic goes after the proxy. →
