@@ -20,6 +20,8 @@ sections:
     contentPath: 02-trust-boundary.md
   - title: Run your first AI agent
     contentPath: 03-first-agent.md
+  - title: Connect two sandboxes
+    contentPath: 04-connect-sandboxes.md
   - title: Customize your sandbox with kits
     contentPath: 04-kits.md
   - title: Define and share your environment

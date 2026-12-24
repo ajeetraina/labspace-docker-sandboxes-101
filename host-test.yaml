@@ -15,5 +15,7 @@ expect_fail:
     reason: the lesson shows that re-using a name with --kit fails.
 cleanup:
   - sbx env rm --force >/dev/null 2>&1 || true
-  - sbx rm --force claude-project claude-mise >/dev/null 2>&1 || true
+  - sbx port unpublish codex-project 8080:3000 >/dev/null 2>&1 || true
+  - sbx policy rm network --force --sandbox claude-project --resource localhost:8080 >/dev/null 2>&1 || true
+  - sbx rm --force claude-project codex-project claude-mise >/dev/null 2>&1 || true
   - sbx policy rm network --resource api.internal.example.com --force >/dev/null 2>&1 || true

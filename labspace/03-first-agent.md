@@ -84,4 +84,4 @@ sbx exec claude-project python3 app.py
 
 ----
 
-You've got an agent in a box. Next: change what's *in* the box with kits. →
+You've got an agent in a box. Next: run a second one, and see if they can talk. →

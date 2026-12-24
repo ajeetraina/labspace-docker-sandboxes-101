@@ -18,10 +18,11 @@ From the `project` folder in **Terminal 2**, start a Codex sandbox *detached*:
 no agent session, so you don't need an OpenAI credential for this exercise:
 
 ```bash no-run-button
-sbx run codex -d
+sbx run -d --name codex-project codex
 ```
 
-It's named `codex-project`. You should now see both boxes running:
+`--name` sets the sandbox name, and `-d` keeps the sandbox running in the
+background so the web server in the next step stays up. You should now see both boxes running:
 
 ```bash no-run-button
 sbx ls
@@ -57,8 +58,8 @@ sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\n' http://172.17.
 ```
 
 **`403`**. The request never leaves the Claude box's proxy. Going through your
-host doesn't work either, because nothing is listening there yet and
-`localhost:8080` isn't on the Claude box's allowlist:
+host doesn't work either, because `localhost:8080` isn't on the Claude box's
+allowlist:
 
 ```bash no-run-button
 sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\n' http://host.docker.internal:8080/
