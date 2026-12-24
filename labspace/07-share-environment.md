@@ -62,4 +62,4 @@ environment becomes a reviewable, versioned artifact that travels with the code.
 
 ----
 
-Last stop: clean up, and where to go after 101. →
+Next: connect to a sandbox with SSH and your code editor. →

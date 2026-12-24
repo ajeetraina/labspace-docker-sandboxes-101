@@ -47,7 +47,8 @@ SDK** in the docs.
   path between them;
 - control what it can reach with a **network rule**, and see the **proxy** swap a
   placeholder for a key;
-- capture the environment in **`sbxenv.yaml`** and reproduce it with `sbx env run`.
+- capture the environment in **`sbxenv.yaml`** and reproduce it with `sbx env run`;
+- open a sandbox from your terminal or editor with **SSH**.
 
 ## Where to go next
 

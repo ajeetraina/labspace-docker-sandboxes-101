@@ -28,5 +28,7 @@ sections:
     contentPath: 06-network-proxy.md
   - title: Define and share your environment
     contentPath: 07-share-environment.md
+  - title: Connect with SSH
+    contentPath: 08-connect-with-ssh.md
   - title: Clean up and next steps
-    contentPath: 08-next-steps.md
+    contentPath: 09-next-steps.md
