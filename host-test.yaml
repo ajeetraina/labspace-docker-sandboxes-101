@@ -7,6 +7,8 @@ substitute:
     with: sbx env create --force
     reason: sbx env run asks for approval and attaches the agent; env create --force applies the same file without attaching.
 cleanup:
+  - sbx secret rm --sandbox claude-project --placeholder demo-placeholder --force >/dev/null 2>&1 || true
+  - sbx policy rm network --force --sandbox claude-project --resource httpbin.org >/dev/null 2>&1 || true
   - sbx env rm --force >/dev/null 2>&1 || true
   - sbx port unpublish codex-project 8080:3000 >/dev/null 2>&1 || true
   - sbx policy rm network --force --sandbox claude-project --resource localhost:8080 >/dev/null 2>&1 || true

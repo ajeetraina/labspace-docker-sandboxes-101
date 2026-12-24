@@ -34,4 +34,4 @@ sbx policy rm network --resource api.internal.example.com --force
 ----
 
 You changed what the box can reach, without touching the box itself. Next:
-capture your setup in a file anyone can run. →
+meet the proxy that applies these rules. →

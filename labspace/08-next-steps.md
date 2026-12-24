@@ -45,7 +45,8 @@ SDK** in the docs.
 - `login` → `secret set` → `run` an agent in a real sandbox;
 - show that two sandboxes **can't talk to each other** by default, and open one
   path between them;
-- control what it can reach with a **network rule**;
+- control what it can reach with a **network rule**, and see the **proxy** swap a
+  placeholder for a key;
 - capture the environment in **`sbxenv.yaml`** and reproduce it with `sbx env run`.
 
 ## Where to go next

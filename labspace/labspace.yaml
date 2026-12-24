@@ -24,7 +24,9 @@ sections:
     contentPath: 04-connect-sandboxes.md
   - title: Control what your sandbox can reach
     contentPath: 05-network-policy.md
+  - title: See the network proxy at work
+    contentPath: 06-network-proxy.md
   - title: Define and share your environment
-    contentPath: 06-share-environment.md
+    contentPath: 07-share-environment.md
   - title: Clean up and next steps
-    contentPath: 07-next-steps.md
+    contentPath: 08-next-steps.md

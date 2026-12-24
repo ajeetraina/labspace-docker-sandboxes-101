@@ -39,8 +39,9 @@ Only one Labspace can run at a time (they share ports 3030 and 8085).
 3. Run your first AI agent
 4. Connect two sandboxes
 5. Control what your sandbox can reach
-6. Define and share your environment
-7. Clean up and next steps
+6. See the network proxy at work
+7. Define and share your environment
+8. Clean up and next steps
 
 ## Tested
 
