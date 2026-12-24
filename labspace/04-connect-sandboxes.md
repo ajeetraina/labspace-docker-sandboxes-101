@@ -138,5 +138,5 @@ sbx policy rm network --force --sandbox claude-project --resource localhost:8080
 
 ----
 
-Networking between boxes is opt-in, per port and per sandbox. Next: change
-what's *in* the box with kits. →
+Networking between boxes is opt-in, per port and per sandbox. Next: control
+what else a sandbox can reach. →

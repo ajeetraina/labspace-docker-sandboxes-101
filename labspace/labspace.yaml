@@ -1,8 +1,8 @@
 title: Docker Sandboxes 101
 description: |
   Get started with Docker Sandboxes. Learn the mental model (box, door guard,
-  pretend key, kits), run your first AI agent in a real microVM sandbox,
-  customize it with a kit and a network rule, and capture the whole environment
+  pretend key), run your first AI agent in a real microVM sandbox,
+  connect two sandboxes, control the network, and capture the whole environment
   in an `sbxenv.yaml` anyone can reproduce.
 
 # The terminal tabs are a real terminal on your machine (ttyd, started by
@@ -22,9 +22,9 @@ sections:
     contentPath: 03-first-agent.md
   - title: Connect two sandboxes
     contentPath: 04-connect-sandboxes.md
-  - title: Customize your sandbox with kits
-    contentPath: 04-kits.md
+  - title: Control what your sandbox can reach
+    contentPath: 05-network-policy.md
   - title: Define and share your environment
-    contentPath: 05-share-environment.md
+    contentPath: 06-share-environment.md
   - title: Clean up and next steps
-    contentPath: 06-next-steps.md
+    contentPath: 07-next-steps.md

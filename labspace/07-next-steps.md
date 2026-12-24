@@ -9,10 +9,10 @@ provisioned:
 sbx env rm --force
 ```
 
-Then the three sandboxes you made by hand:
+Then the two sandboxes you made by hand:
 
 ```bash no-run-button
-sbx rm --force claude-project codex-project claude-mise
+sbx rm --force claude-project codex-project
 ```
 
 ```bash no-run-button
@@ -40,17 +40,17 @@ SDK** in the docs.
 
 ✅ You can now:
 
-- explain the **box / guard / pretend key / kits** model and *why* an agent needs
+- explain the **box / guard / pretend key** model and *why* an agent needs
   a boundary a container doesn't give;
 - `login` → `secret set` → `run` an agent in a real sandbox;
 - show that two sandboxes **can't talk to each other** by default, and open one
   path between them;
-- customize it with a **network rule** and a **kit**, no Dockerfile;
+- control what it can reach with a **network rule**;
 - capture the environment in **`sbxenv.yaml`** and reproduce it with `sbx env run`.
 
 ## Where to go next
 
-- **Docker Sandboxes 201 — Kits:** build your own kits — tools and runtimes,
+- **Docker Sandboxes 201 — Kits:** use a kit, then build your own — tools and runtimes,
   reusable agent skills, credentials without exposure, configurable kits — and
   publish them.
 - **Docker Sandboxes 301 — Cloud & the Agentic Platform:** take the same sandbox
