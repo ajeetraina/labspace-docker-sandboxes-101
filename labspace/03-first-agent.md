@@ -82,6 +82,36 @@ Switch to **Terminal 2** — leave the agent running in Terminal 1:
 sbx ls
 ```
 
+## 4. Give the agent a task
+
+Go back to the agent in **Terminal 1** and type:
+
+```text
+Make a simple web page called hello.html with a heading and a short text.
+```
+
+The project folder is shared, so the file is on your machine too. No page yet, or you want
+to skip the prompt? This makes one, and leaves your page alone if it is already there. Run
+it from the `project` folder in **Terminal 2**:
+
+```bash no-run-button
+[ -f hello.html ] || cat > hello.html <<'HTML'
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8"><title>Hello from a sandbox</title></head>
+  <body>
+    <h1>Hello from a sandbox</h1>
+    <p>An agent can make this page.</p>
+  </body>
+</html>
+HTML
+ls -l hello.html
+```
+
+Open `hello.html` in your own browser to see it. The agent wrote the page, but it can't
+look at it, because there is no browser in the sandbox. You fix that in 201. You use the
+page again in the next lesson.
+
 ## Push on the walls
 
 Ask the agent to do things that *should* fail — or check them yourself from

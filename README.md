@@ -45,9 +45,18 @@ Only one Labspace can run at a time (they share ports 3030 and 8085).
 9. Connect with SSH
 10. Clean up and next steps
 
+## One example in 101, 201 and 301
+
+The agent makes a small web page, `hello.html`, in 101. It gets a browser from a Playwright
+kit in 201, and tests pages in the cloud in 301.
+
 ## Tested
 
-Every command in the lessons was run for real, in order, on a Mac with
+> Lessons 3, 4 and 5 now use the `hello.html` page and `example.com`. The new commands in
+> them have not been run yet. The report shows the older version of those lessons. Run the
+> host test again to refresh it.
+
+Every command in the other lessons was run for real, in order, on a Mac with
 `labspaces/sbx/test_host.py` from the
 [docker-workshop](https://github.com/ajeetraina/docker-workshop) repo. See
 [HOST-TEST-REPORT.md](HOST-TEST-REPORT.md) for each command and its output, and

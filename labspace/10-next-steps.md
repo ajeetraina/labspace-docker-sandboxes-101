@@ -19,6 +19,12 @@ sbx rm --force claude-project codex-project
 sbx ls
 ```
 
+The page you made in lesson 3 is still there. Keep it, or delete it:
+
+```bash no-run-button
+rm -f hello.html
+```
+
 Your project folder is untouched — removing a sandbox never removes the files you
 mounted into it.
 
@@ -45,6 +51,7 @@ SDK** in the docs.
 - `login` → `secret set` → `run` an agent in a real sandbox;
 - show that two sandboxes **can't talk to each other** by default, and open one
   path between them;
+- let an agent make a web page, and serve it from one box to another;
 - control what it can reach with a **network rule**, and see the **proxy** swap a
   placeholder for a key;
 - capture the environment in **`sbxenv.yaml`** and reproduce it with `sbx env run`;
@@ -52,12 +59,11 @@ SDK** in the docs.
 
 ## Where to go next
 
-- **Docker Sandboxes 201 — Kits:** use a kit, then build your own — tools and runtimes,
-  reusable agent skills, credentials without exposure, configurable kits — and
-  publish them.
-- **Docker Sandboxes 301 — Cloud & the Agentic Platform:** take the same sandbox
-  to Docker's cloud, enforce network policy at the edge, give agents MCP tools,
-  and run declarative cloud environments.
+- **[Docker Sandboxes 201](https://github.com/ajeetraina/labspace-docker-sandboxes-201):**
+  the agent made a page but couldn't see it. Give it a browser with a Playwright kit, then
+  write that kit yourself, line by line.
+- **[Docker Sandboxes 301](https://github.com/ajeetraina/labspace-docker-sandboxes-301):**
+  share the Playwright kit with your team and run the tests in Docker's cloud.
 
 Official docs: [docs.docker.com/ai/sandboxes](https://docs.docker.com/ai/sandboxes/).
 

@@ -30,16 +30,16 @@ sbx ls
 
 ## 2. Run a service in `codex-project`
 
-Start a small web server on port 3000 inside the Codex box:
+Serve the `hello.html` page from the last lesson on port 3000 inside the Codex box:
 
 ```bash no-run-button
-sbx exec codex-project sh -c 'mkdir -p /tmp/hello && echo "hello from codex-project" > /tmp/hello/index.html && (nohup python3 -m http.server 3000 --directory /tmp/hello >/tmp/hello.log 2>&1 &)'
+sbx exec codex-project sh -c 'mkdir -p /tmp/hello && cp hello.html /tmp/hello/ && (nohup python3 -m http.server 3000 --directory /tmp/hello >/tmp/hello.log 2>&1 &)'
 ```
 
 From *inside* its own box, it answers:
 
 ```bash no-run-button
-sbx exec codex-project sh -c 'sleep 1; curl -sS http://localhost:3000/'
+sbx exec codex-project sh -c 'sleep 1; curl -sS http://localhost:3000/hello.html'
 ```
 
 ## 3. Can `claude-project` reach it?
@@ -54,7 +54,7 @@ Try it straight from the Claude box. Use the address you just saw (here
 `172.17.0.3`; yours may differ, and any address gives the same result):
 
 ```bash no-run-button
-sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\n' http://172.17.0.3:3000/
+sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\n' http://172.17.0.3:3000/hello.html
 ```
 
 **`403`**. The request never leaves the Claude box's proxy. Going through your
@@ -62,7 +62,7 @@ host doesn't work either, because `localhost:8080` isn't on the Claude box's
 allowlist:
 
 ```bash no-run-button
-sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\n' http://host.docker.internal:8080/
+sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\n' http://host.docker.internal:8080/hello.html
 ```
 
 Also **`403`**. Two sandboxes can't talk to each other by default.
@@ -78,10 +78,10 @@ Two deliberate steps, one on each side.
 sbx port publish codex-project 8080:3000
 ```
 
-Your host can reach it now:
+Your host can reach it now. You can also open the address in your browser:
 
 ```bash no-run-button
-curl -sS http://localhost:8080/
+curl -sS http://localhost:8080/hello.html
 ```
 
 **Allow** `localhost:8080` for `claude-project` only. `--sandbox` scopes the
@@ -94,10 +94,10 @@ sbx policy allow network --sandbox claude-project localhost:8080
 Inside a sandbox, your host is `host.docker.internal`. Try again:
 
 ```bash no-run-button
-sbx exec claude-project curl -sS http://host.docker.internal:8080/
+sbx exec claude-project curl -sS http://host.docker.internal:8080/hello.html
 ```
 
-`hello from codex-project`. The Claude box reached the Codex box, but only
+You get the HTML of `hello.html`. The Claude box reached the Codex box, but only
 through the one port you published, and only because you allowed it.
 
 ## 5. The rule is per sandbox
@@ -106,13 +106,13 @@ The rule belongs to `claude-project`. The Codex box calling the same address is
 still refused:
 
 ```bash no-run-button
-sbx exec codex-project curl -sS -o /dev/null -w '%{http_code}\n' http://host.docker.internal:8080/
+sbx exec codex-project curl -sS -o /dev/null -w '%{http_code}\n' http://host.docker.internal:8080/hello.html
 ```
 
 And the direct path between the boxes is still closed:
 
 ```bash no-run-button
-sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\n' http://172.17.0.3:3000/
+sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\n' http://172.17.0.3:3000/hello.html
 ```
 
 See both pieces you added:

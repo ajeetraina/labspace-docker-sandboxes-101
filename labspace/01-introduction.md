@@ -13,6 +13,19 @@
 > so every command in this lab runs there, for real. Copy each command into a
 > terminal tab.
 
+## One example: test a web page
+
+The three courses follow one simple example:
+
+| Course | What happens to the web page |
+|---|---|
+| **101** (this one) | An agent makes a small page, `hello.html`, safely in a sandbox |
+| **201** | The agent gets a browser from a [Playwright](https://playwright.dev) kit and takes screenshots |
+| **301** | Your team shares the kit and runs the tests in the cloud |
+
+Playwright is a tool that opens web pages in a real browser, checks them and takes
+screenshots. You don't need to know it for this course.
+
 ## Before you start
 
 You need the `sbx` CLI, signed in. Check it in **Terminal 1**:

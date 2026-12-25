@@ -18,4 +18,4 @@ cleanup:
   - sbx settings unset proxy.sandbox >/dev/null 2>&1 || true
   - kill "$(cat /tmp/upstream-proxy.pid 2>/dev/null)" >/dev/null 2>&1 || true
   - sbx rm --force claude-project codex-project proxy-demo >/dev/null 2>&1 || true
-  - sbx policy rm network --resource api.internal.example.com --force >/dev/null 2>&1 || true
+  - sbx policy rm network --force --sandbox claude-project --resource example.com >/dev/null 2>&1 || true
