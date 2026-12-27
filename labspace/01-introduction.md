@@ -25,7 +25,7 @@ sbx version
 
 Not installed? On macOS: `brew install docker/tap/sbx` (Docker Desktop is **not**
 required — `sbx` runs its own microVMs). On Windows: `winget install -h Docker.sbx`.
-On Linux (Ubuntu 22.04+) you need KVM — see the
+On Linux (Ubuntu 24.04+) you need KVM — see the
 [docs](https://docs.docker.com/ai/sandboxes/). Then sign in:
 
 ```bash no-test
