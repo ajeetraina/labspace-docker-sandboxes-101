@@ -92,6 +92,8 @@ sbx ls
 
 ## Push on the walls
 
+![Test the file wall: the agent only sees the folders you share; your SSH key is not one of them](/images/test-the-file-wall.png)
+
 Ask the agent to do things that *should* fail — or check them yourself from
 **Terminal 2** with `sbx exec`, which runs a command inside the box:
 
