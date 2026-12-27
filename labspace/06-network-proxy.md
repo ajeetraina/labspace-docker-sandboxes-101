@@ -14,11 +14,13 @@ public test site that sends back whatever it receives.
   demo-placeholder          2. swaps in the key            fake "real" key
 ```
 
+![The host proxy swaps the placeholder for the real key; the real key never goes back into the microVM](/images/proxy-swaps-the-key.png)
+
 > ⚠️ Never use a real key here. httpbin.org is a public site, and it sees the key.
 
 ## 1. Find the proxy from inside the box
 
-```bash no-run-button
+```bash
 sbx exec claude-project sh -c 'env | grep -i _proxy'
 ```
 
@@ -32,7 +34,7 @@ Run this on your machine, not in the box. It says: when `claude-project` sends
 `demo-placeholder` to `httpbin.org` in the `Authorization` header, replace it with
 `my-fake-key-123`:
 
-```bash no-run-button
+```bash
 printf '%s' 'my-fake-key-123' | sbx secret set-custom --sandbox claude-project --host httpbin.org --placeholder demo-placeholder --header Authorization --value-stdin
 ```
 
@@ -42,13 +44,13 @@ printf '%s' 'my-fake-key-123' | sbx secret set-custom --sandbox claude-project -
 
 Having a key for a site doesn't open the door to it. Try the call:
 
-```bash no-run-button
+```bash
 sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\n' -H 'Authorization: Bearer demo-placeholder' https://httpbin.org/headers
 ```
 
 **`403`**. No rule allows `httpbin.org` yet. Allow it for this one sandbox:
 
-```bash no-run-button
+```bash
 sbx policy allow network --sandbox claude-project httpbin.org
 ```
 
@@ -56,7 +58,7 @@ sbx policy allow network --sandbox claude-project httpbin.org
 
 Send the placeholder again, and this time read the answer:
 
-```bash no-run-button
+```bash
 sbx exec claude-project curl -sS -H 'Authorization: Bearer demo-placeholder' https://httpbin.org/headers
 ```
 
@@ -68,7 +70,7 @@ doesn't do that, so the agent can use the key without seeing it.
 
 ## 5. Read the proxy's log
 
-```bash no-run-button
+```bash
 sbx policy log claude-project | grep -E 'PROXY|httpbin.org'
 ```
 
@@ -81,7 +83,7 @@ You should see the blocked call from step 3 and the allowed call from step 4.
 
 ## Clean up this example
 
-```bash no-run-button
+```bash
 sbx secret rm --sandbox claude-project --placeholder demo-placeholder --force
 sbx policy rm network --force --sandbox claude-project --resource httpbin.org
 ```

@@ -3,12 +3,14 @@
 Every sandbox starts with a network policy: rules that decide which hosts the
 agent can reach. You own the rules. The agent can't see or change them.
 
+![Network policy: outbound is denied unless a rule allows it; a deny always wins](/images/network-policy-what-can-go-out.png)
+
 ## Open a door, on purpose
 
 Say your project talks to an internal service the Balanced policy doesn't know.
 *You* allow it:
 
-```bash no-run-button
+```bash
 sbx policy allow network api.internal.example.com
 ```
 
@@ -16,7 +18,7 @@ sbx policy allow network api.internal.example.com
 have opened the door itself; it can't even see the allowlist. Check your rule is
 there with the policy checker:
 
-```bash no-run-button
+```bash
 sbx policy check network api.internal.example.com
 ```
 
@@ -27,7 +29,7 @@ sbx policy check network api.internal.example.com
 
 This lab's host was only an example, so remove the rule again:
 
-```bash no-run-button
+```bash
 sbx policy rm network --resource api.internal.example.com --force
 ```
 

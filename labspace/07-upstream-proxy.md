@@ -13,6 +13,8 @@ proxy**, such as your company's proxy.
   claude-project      policy + key     └──▶ Upstream proxy  (company proxy, then the site)
 ```
 
+![Network proxy: the host proxy applies your policy, then traffic goes direct or through an upstream proxy](/images/network-proxy-how-it-goes-out.png)
+
 - **Default:** `sbx` follows your OS proxy settings (or `HTTP(S)_PROXY` if set).
   With no proxy configured, traffic goes direct.
 - **API keys:** stay on your host. The upstream proxy is outside the box too.
@@ -20,7 +22,7 @@ proxy**, such as your company's proxy.
 
 ## 1. Where does your sandbox traffic go today?
 
-```bash no-run-button
+```bash
 sbx settings ls | grep -E '^(KEY|proxy|no_proxy)'
 ```
 
@@ -34,7 +36,7 @@ sandbox traffic only.
 You probably don't have a company proxy handy, so run a tiny one on your host.
 It forwards traffic and prints one line per request it sees:
 
-```bash no-run-button
+```bash
 nohup python3 ../tools/upstream-proxy.py 3128 > /tmp/upstream-proxy.log 2>&1 &
 echo $! > /tmp/upstream-proxy.pid
 sleep 1; cat /tmp/upstream-proxy.log
@@ -48,7 +50,7 @@ taken, pick another port here and below.)
 At work this would be `sbx settings set proxy http://proxy.corp:3128`. Here, set
 it for **sandbox traffic only**, so `sbx` sign-in and image pulls stay as they are:
 
-```bash no-run-button
+```bash
 sbx settings set proxy.sandbox http://127.0.0.1:3128
 ```
 
@@ -56,7 +58,7 @@ Note the warning: **new** sandboxes use the setting right away; existing ones
 keep their proxy until `sbx daemon restart`. Instead of restarting (which would
 disturb your running agent), start a fresh box, a plain shell with no agent:
 
-```bash no-run-button
+```bash
 sbx run shell -d --name proxy-demo
 ```
 
@@ -64,14 +66,14 @@ sbx run shell -d --name proxy-demo
 
 Call an allowed host from the new box:
 
-```bash no-run-button
+```bash
 sbx exec proxy-demo curl -sS -o /dev/null -w '%{http_code}\n' https://api.anthropic.com/
 ```
 
 Any HTTP status means it got there (`404` here, since `/` isn't an API path). It
 went through your upstream proxy:
 
-```bash no-run-button
+```bash
 cat /tmp/upstream-proxy.log
 ```
 
@@ -81,20 +83,20 @@ cat /tmp/upstream-proxy.log
 
 Now a host the policy doesn't allow:
 
-```bash no-run-button
+```bash
 sbx exec proxy-demo curl -sS -o /dev/null -w '%{http_code}\n' https://example.org/
 ```
 
 **`403`**, and check the log again: **no** `example.org` line.
 
-```bash no-run-button
+```bash
 cat /tmp/upstream-proxy.log
 ```
 
 The host proxy refused it before it went anywhere. Policy decides *what*; only
 allowed traffic ever reaches the upstream proxy. The policy log shows both sides:
 
-```bash no-run-button
+```bash
 sbx policy log proxy-demo
 ```
 
@@ -103,7 +105,7 @@ sbx policy log proxy-demo
 `claude-project` was created before you changed the setting. Its allowed traffic
 still goes out the old way:
 
-```bash no-run-button
+```bash
 sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\n' https://pypi.org/
 grep -c pypi.org /tmp/upstream-proxy.log || true
 ```
@@ -133,7 +135,7 @@ root CA. See [Upstream proxy](https://docs.docker.com/sandboxes-cli/configuratio
 
 ## Put it back
 
-```bash no-run-button
+```bash
 sbx settings unset proxy.sandbox
 sbx rm --force proxy-demo
 kill "$(cat /tmp/upstream-proxy.pid)"

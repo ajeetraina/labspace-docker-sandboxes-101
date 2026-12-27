@@ -39,8 +39,34 @@ lsof -nP -iTCP:3030 -sTCP:LISTEN >/dev/null 2>&1 && \
 
 LO=lo; [ "$(uname)" = "Darwin" ] && LO=lo0
 SHELL_BIN="${SHELL:-/bin/bash}"
+
+# The terminal page = ttyd's own page + tools/run-bridge.js, so the Labspace's Run
+# button can type a command into the visible terminal tab. Built from the ttyd you
+# have installed, so it always matches its version. If anything goes wrong here,
+# the lab still works: the Run button just does nothing, and Copy still works.
+INDEX=.ttyd-index.html
+rm -f "$INDEX"
+ttyd -i "$LO" -p "$TTYD_PORT" true >/dev/null 2>&1 &
+TMP_TTYD=$!
+for _ in $(seq 1 20); do
+  curl -fs -o "$INDEX.tmp" "http://127.0.0.1:$TTYD_PORT/" && break
+  sleep 0.25
+done
+kill "$TMP_TTYD" 2>/dev/null || true; wait "$TMP_TTYD" 2>/dev/null || true
+if [ -s "$INDEX.tmp" ] && grep -q '</body>' "$INDEX.tmp"; then
+  { sed 's#</body>.*##' "$INDEX.tmp"; printf '<script>\n'; cat tools/run-bridge.js; printf '</script></body></html>\n'; } > "$INDEX"
+fi
+rm -f "$INDEX.tmp"
+for _ in $(seq 1 20); do lsof -nP -iTCP:$TTYD_PORT -sTCP:LISTEN >/dev/null 2>&1 || break; sleep 0.25; done
+
 info "Starting your terminal on http://127.0.0.1:$TTYD_PORT (in $(pwd))"
-ttyd -i "$LO" -p "$TTYD_PORT" --writable --max-clients 4 "$SHELL_BIN" >/dev/null 2>&1 &
+# --check-origin: only the terminal's own page may connect, not other websites.
+if [ -s "$INDEX" ]; then
+  ttyd -i "$LO" -p "$TTYD_PORT" --writable --check-origin --max-clients 4 -I "$PWD/$INDEX" "$SHELL_BIN" >/dev/null 2>&1 &
+else
+  info "Run buttons are unavailable (couldn't build the terminal page); copy commands instead."
+  ttyd -i "$LO" -p "$TTYD_PORT" --writable --check-origin --max-clients 4 "$SHELL_BIN" >/dev/null 2>&1 &
+fi
 echo $! > .ttyd.pid
 sleep 1
 kill -0 "$(cat .ttyd.pid)" 2>/dev/null || die "ttyd failed to start"
@@ -48,7 +74,7 @@ kill -0 "$(cat .ttyd.pid)" 2>/dev/null || die "ttyd failed to start"
 cleanup() {
   info "Stopping the Labspace..."
   kill "$(cat .ttyd.pid 2>/dev/null)" 2>/dev/null || true
-  rm -f .ttyd.pid
+  rm -f .ttyd.pid "$INDEX"
   CONTENT_PATH="$PWD" docker compose down >/dev/null 2>&1 || true
 }
 trap cleanup EXIT INT TERM
@@ -66,7 +92,7 @@ cat <<EOF
     Labspace ready:  http://localhost:3030
     Terminal tabs = a real terminal on this machine, in:
       $(pwd)
-    Copy each command from the instructions into a terminal tab.
+    Press Run on a command (or copy it) to run it in the open terminal tab.
     Press Ctrl+C here to stop.
   ===========================================================
 

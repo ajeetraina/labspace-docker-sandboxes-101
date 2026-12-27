@@ -10,14 +10,16 @@
 > **How this lab works.** The **Terminal 1** and **Terminal 2** tabs are a real
 > terminal **on your own machine**, opened in the folder you cloned. `sbx` runs
 > each agent in a microVM on your machine, which can't nest inside a container —
-> so every command in this lab runs there, for real. Copy each command into a
-> terminal tab.
+> so every command in this lab runs there, for real. Press **Run** on a command to
+> type it into the terminal tab you have open (or copy it in yourself).
 
 ## Before you start
 
+![First run in four steps: install, sign in, add key, run](/images/first-run-four-steps.png)
+
 You need the `sbx` CLI, signed in. Check it in **Terminal 1**:
 
-```bash no-run-button
+```bash
 sbx version
 ```
 
@@ -26,7 +28,7 @@ required — `sbx` runs its own microVMs). On Windows: `winget install -h Docker
 On Linux (Ubuntu 22.04+) you need KVM — see the
 [docs](https://docs.docker.com/ai/sandboxes/). Then sign in:
 
-```bash no-run-button no-test
+```bash no-test
 sbx login
 ```
 
@@ -34,7 +36,11 @@ The first time, you choose a default network policy. **Balanced** (deny-by-defau
 plus common dev sites) is the recommended start: the door guard is on, but npm and
 PyPI still work.
 
+![Three network policies: Open, Balanced (default), Locked Down](/images/three-network-policies.png)
+
 ## The mental model
+
+![What a sandbox is: a container shares the host kernel; a sandbox is a microVM with its own kernel](/images/what-a-sandbox-is.png)
 
 An AI coding agent is useful because it can *act* — read files, run commands,
 install packages, call APIs. That's also what makes it risky on your laptop. A
@@ -63,16 +69,16 @@ Three ideas, one picture:
 A tiny project ships with this lab — the same kind of thing you'd hand an agent.
 Move into it and look around:
 
-```bash no-run-button
+```bash
 cd project
 ls -a
 ```
 
-```bash no-run-button
+```bash
 cat app.py
 ```
 
-```bash no-run-button
+```bash
 cat sbxenv.yaml
 ```
 
