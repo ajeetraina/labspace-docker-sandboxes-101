@@ -16,7 +16,8 @@ services:
       PORT: "8086"
 
   interface:
-    image: ajeetraina777/labspace-interface-sbx:latest
+    # Panel with the Run button for ttyd terminals (tools/run-bridge.js).
+    image: ajeetraina777/labspace-interface-sbx:run-button
     pull_policy: always
     environment:
       WORKSPACE_TYPE: ttyd

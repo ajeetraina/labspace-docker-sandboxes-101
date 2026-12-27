@@ -2,20 +2,22 @@
 
 ## Clean up
 
+![Clean up: sbx rm deletes the microVM; your project folder stays](/images/clean-up.png)
+
 Remove the environment's sandbox — `sbx env rm` also deletes any secrets the file
 provisioned:
 
-```bash no-run-button
+```bash
 sbx env rm --force
 ```
 
 Then the two sandboxes you made by hand:
 
-```bash no-run-button
+```bash
 sbx rm --force claude-project codex-project
 ```
 
-```bash no-run-button
+```bash
 sbx ls
 ```
 
@@ -38,6 +40,8 @@ SDK** in the docs.
 
 ## 🎉 You finished Docker Sandboxes 101
 
+![The full picture: two microVMs, the network proxy with your policy and keys, and the internet](/images/the-full-picture.png)
+
 ✅ You can now:
 
 - explain the **box / guard / pretend key** model and *why* an agent needs
@@ -51,6 +55,8 @@ SDK** in the docs.
 - open a sandbox from your terminal or editor with **SSH**.
 
 ## Where to go next
+
+![Next: give the agent a browser with a Playwright kit, in 201](/images/next-give-the-agent-a-browser.png)
 
 - **Docker Sandboxes 201 — Kits:** use a kit, then build your own — tools and runtimes,
   reusable agent skills, credentials without exposure, configurable kits — and

@@ -14,17 +14,19 @@ sandbox.
 
 ## 1. Start a second sandbox
 
+![Create two sandboxes: claude-project and codex-project, each its own microVM](/images/create-two-sandboxes.png)
+
 From the `project` folder in **Terminal 2**, start a Codex sandbox *detached*:
 no agent session, so you don't need an OpenAI credential for this exercise:
 
-```bash no-run-button
+```bash
 sbx run -d --name codex-project codex
 ```
 
 `--name` sets the sandbox name, and `-d` keeps the sandbox running in the
 background so the web server in the next step stays up. You should now see both boxes running:
 
-```bash no-run-button
+```bash
 sbx ls
 ```
 
@@ -32,28 +34,30 @@ sbx ls
 
 Start a small web server on port 3000 inside the Codex box:
 
-```bash no-run-button
+```bash
 sbx exec codex-project sh -c 'mkdir -p /tmp/hello && echo "hello from codex-project" > /tmp/hello/index.html && (nohup python3 -m http.server 3000 --directory /tmp/hello >/tmp/hello.log 2>&1 &)'
 ```
 
 From *inside* its own box, it answers:
 
-```bash no-run-button
+```bash
 sbx exec codex-project sh -c 'sleep 1; curl -sS http://localhost:3000/'
 ```
 
 ## 3. Can `claude-project` reach it?
 
+![Can they talk directly? No: the two sandboxes share no network](/images/no-direct-path.png)
+
 Find the Codex box's address:
 
-```bash no-run-button
+```bash
 sbx exec codex-project sh -c 'ip -4 addr show eth0 | grep inet'
 ```
 
 Try it straight from the Claude box. Use the address you just saw (here
 `172.17.0.3`; yours may differ, and any address gives the same result):
 
-```bash no-run-button
+```bash
 sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\n' http://172.17.0.3:3000/
 ```
 
@@ -61,7 +65,7 @@ sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\n' http://172.17.
 host doesn't work either, because `localhost:8080` isn't on the Claude box's
 allowlist:
 
-```bash no-run-button
+```bash
 sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\n' http://host.docker.internal:8080/
 ```
 
@@ -69,31 +73,33 @@ Also **`403`**. Two sandboxes can't talk to each other by default.
 
 ## 4. Connect them through your host
 
+![Connect them through your host: publish port 3000 as 8080 and allow localhost:8080 for claude-project only](/images/connect-through-your-host.png)
+
 Two deliberate steps, one on each side.
 
 **Publish** the Codex box's port 3000 as port 8080 on your host (bound to
 `127.0.0.1` only):
 
-```bash no-run-button
+```bash
 sbx port publish codex-project 8080:3000
 ```
 
 Your host can reach it now:
 
-```bash no-run-button
+```bash
 curl -sS http://localhost:8080/
 ```
 
 **Allow** `localhost:8080` for `claude-project` only. `--sandbox` scopes the
 rule to that one box instead of all of them:
 
-```bash no-run-button
+```bash
 sbx policy allow network --sandbox claude-project localhost:8080
 ```
 
 Inside a sandbox, your host is `host.docker.internal`. Try again:
 
-```bash no-run-button
+```bash
 sbx exec claude-project curl -sS http://host.docker.internal:8080/
 ```
 
@@ -105,19 +111,19 @@ through the one port you published, and only because you allowed it.
 The rule belongs to `claude-project`. The Codex box calling the same address is
 still refused:
 
-```bash no-run-button
+```bash
 sbx exec codex-project curl -sS -o /dev/null -w '%{http_code}\n' http://host.docker.internal:8080/
 ```
 
 And the direct path between the boxes is still closed:
 
-```bash no-run-button
+```bash
 sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\n' http://172.17.0.3:3000/
 ```
 
 See both pieces you added:
 
-```bash no-run-button
+```bash
 sbx port ls codex-project
 sbx policy ls claude-project --wide | grep -E 'RESOURCES|localhost:8080'
 ```
@@ -131,7 +137,7 @@ sbx policy ls claude-project --wide | grep -E 'RESOURCES|localhost:8080'
 
 Undo both steps when you're done:
 
-```bash no-run-button
+```bash
 sbx port unpublish codex-project 8080:3000
 sbx policy rm network --force --sandbox claude-project --resource localhost:8080
 ```

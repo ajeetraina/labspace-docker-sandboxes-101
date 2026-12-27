@@ -8,7 +8,7 @@ problem Docker solved for apps, and `sbxenv.yaml` solves it for sandboxes.
 
 This project already has one. Read it:
 
-```bash no-run-button
+```bash
 grep -v '^#' sbxenv.yaml | grep -v '^$'
 ```
 
@@ -19,9 +19,11 @@ single source of truth for "the sandbox this project expects."
 
 ## Preview it
 
+![Preview your environment file: sbx env plan compares sbxenv.yaml with what exists](/images/preview-environment-file.png)
+
 `sbx env plan` shows what applying the file would set up — and changes nothing:
 
-```bash no-run-button
+```bash
 sbx env plan
 ```
 
@@ -30,7 +32,9 @@ approval, which `sbx env run` asks for once.
 
 ## Reproduce it with one command
 
-```bash no-run-button
+![Build it with one command: sbx env run asks for approval, then builds the sandbox](/images/build-it-with-one-command.png)
+
+```bash
 sbx env run
 ```
 
@@ -42,7 +46,7 @@ the same command and gets the same sandbox.
 Exit the agent (or switch to **Terminal 2**) and see it next to the others — note
 the published port:
 
-```bash no-run-button
+```bash
 sbx ls
 ```
 

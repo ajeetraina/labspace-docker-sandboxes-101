@@ -5,21 +5,25 @@ machine, where `sbx` can create microVMs.
 
 ## 1. Store your agent's credentials
 
+![Add key: sbx secret set anthropic stores the key in the OS keychain on the host](/images/add-key.png)
+
 Your key goes in the OS keychain, *outside* any sandbox. Service secrets are
 global by default (add `--sandbox <name>` to scope one to a single box):
 
-```bash no-run-button no-test
+```bash no-test
 sbx secret set anthropic
 ```
 
 The proxy injects this key into outbound API calls — **the raw value never enters
 the box.** That's the "pretend key," made real. Check what's stored:
 
-```bash no-run-button
+```bash
 sbx secret ls | grep -E 'SCOPE|anthropic'
 ```
 
 ## 2. Run your first agent
+
+![sbx run claude creates the microVM with Claude Code, the project folder and its own Linux kernel](/images/run-creates-the-microvm.png)
 
 `sbx` links a **shared skills store** into every new sandbox's agent skills
 directory (`/home/agent/.claude/skills`). It's one folder on your machine, separate
@@ -27,7 +31,7 @@ from your project and from your host's `~/.claude/skills`. Whatever you've
 collected there would follow the agent into the box, so first check whether yours
 has anything in it:
 
-```bash no-run-button
+```bash
 ls -A "$HOME/Library/Application Support/com.docker.sandboxes/sandboxes/agent-skills" 2>/dev/null || echo "no shared skills"
 ```
 
@@ -35,7 +39,7 @@ ls -A "$HOME/Library/Application Support/com.docker.sandboxes/sandboxes/agent-sk
 **Terminal 1**, from the `project` folder, this creates the sandbox (with
 `--skills off` if your store has skills) and attaches you to the agent:
 
-```bash no-run-button
+```bash
 STORE="$HOME/Library/Application Support/com.docker.sandboxes/sandboxes/agent-skills"
 if [ -n "$(ls -A "$STORE" 2>/dev/null)" ]; then sbx run claude --skills off; else sbx run claude; fi
 ```
@@ -74,11 +78,15 @@ skills are linked in, it also shows a **Skills** line, for example:
 By default (`skills.defaultMode=readonly`) the agent can *use* those skills but
 can't change the store on your host.
 
+![The banner sbx run claude prints: network policy choice, then the sandbox name, kit, workspace, skills, CPU and memory](/images/run-banner.png)
+
 ## 3. See it running
+
+![List your sandboxes: sbx ls shows claude-project with its agent, workspace and status](/images/list-your-sandboxes.png)
 
 Switch to **Terminal 2** — leave the agent running in Terminal 1:
 
-```bash no-run-button
+```bash
 sbx ls
 ```
 
@@ -89,33 +97,33 @@ Ask the agent to do things that *should* fail — or check them yourself from
 
 Your SSH keys were never mounted:
 
-```bash no-run-button
+```bash
 sbx exec claude-project sh -c 'cat ~/.ssh/id_rsa' || true
 ```
 
 A host that isn't on the allowlist is refused by the proxy:
 
-```bash no-run-button
+```bash
 sbx exec claude-project curl -sS -o /dev/null -w '%{http_code}\n' https://example.org
 ```
 
 And the agent never holds your real key — only a placeholder the proxy swaps on
 the way out:
 
-```bash no-run-button
+```bash
 sbx exec claude-project sh -c 'env | grep -i -E "anthropic|claude_code"'
 ```
 
 Compare that value with the **PLACEHOLDER** column on your machine:
 
-```bash no-run-button
+```bash
 sbx secret ls | grep -E 'PLACEHOLDER|anthropic'
 ```
 
 Your shared skills store stayed outside, too. If you created the box with
 `--skills off`, this lists nothing from it:
 
-```bash no-run-button
+```bash
 sbx exec claude-project sh -c 'ls ~/.claude/skills 2>/dev/null || echo "no shared skills"'
 ```
 
@@ -123,7 +131,7 @@ sbx exec claude-project sh -c 'ls ~/.claude/skills 2>/dev/null || echo "no share
 
 The box sees your project — and only your project — at the same path:
 
-```bash no-run-button
+```bash
 sbx exec claude-project python3 app.py
 ```
 

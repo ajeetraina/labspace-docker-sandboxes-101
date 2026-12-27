@@ -17,6 +17,8 @@ no code review catches it, because there's no code to review until it runs.
 
 ## What the new boundary has to do
 
+![Five isolation layers: hypervisor, network, Docker Engine, workspace, credentials](/images/five-isolation-layers.png)
+
 | Concern | Container alone | Docker Sandbox |
 |---|---|---|
 | **Blast radius** — a bad command shouldn't reach the host | Shares host kernel | Separate kernel per microVM |

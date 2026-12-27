@@ -8,6 +8,8 @@ your code editor.
   your terminal or editor  ──▶  claude-project.sbx  ──▶  shell inside the microVM
 ```
 
+![Connect with SSH: sbx setup ssh once, then ssh claude-project.sbx from a terminal or code editor](/images/connect-with-ssh.png)
+
 You connect **in** from your machine. The agent still can't see your SSH key, and it
 still can't get out to your machine this way.
 
@@ -16,7 +18,7 @@ still can't get out to your machine this way.
 
 ## 1. Set it up once
 
-```bash no-run-button
+```bash
 sbx setup ssh
 ```
 
@@ -30,7 +32,7 @@ goes through `sbx` on your own machine.
 
 The host name is the sandbox name plus `.sbx`:
 
-```bash no-run-button
+```bash
 ssh claude-project.sbx -- uname -s
 ```
 
@@ -41,7 +43,7 @@ If the sandbox was stopped, connecting starts it again.
 
 ## 3. Open a shell
 
-```bash no-run-button no-test
+```bash no-test
 ssh claude-project.sbx
 ```
 
@@ -51,11 +53,11 @@ Look around, then type `exit` to come back to your machine.
 
 From the `project` folder:
 
-```bash no-run-button
+```bash
 scp app.py claude-project.sbx:/tmp/app.py
 ```
 
-```bash no-run-button
+```bash
 ssh claude-project.sbx -- ls -l /tmp/app.py
 ```
 
